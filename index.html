@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boss Roller and Dry Streak tracker</title>
+<meta name="description" content="Two Old School RuneScape pages: roll your next boss, or see how dry you really are.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;background:#1a110b}
+a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:340px;padding:clamp(24px,5vw,64px);overflow:hidden;text-decoration:none;isolation:isolate}
+a:focus-visible{outline:3px solid #d9a441;outline-offset:-8px}
+h1,h2{margin:0;line-height:1;text-wrap:balance}p{margin:0;max-width:34ch;font-size:17px;line-height:1.45}
+img{position:absolute;z-index:-1;left:50%;top:39%;height:min(50vh,430px);max-width:82%;object-fit:contain;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+a:hover img{transform:translate(-50%,-52%) scale(1.04)}
+.r{background:radial-gradient(circle at 50% 38%,#5b2f14,#1a110b 68%);color:#f3e3c3;font-family:Barlow,Arial,sans-serif}
+.r h2{font:400 clamp(34px,5vw,66px)/1 "Alfa Slab One",Georgia,serif;color:#f3cf7a}
+.d{background:#f2f3ef;color:#161a18;font-family:"IBM Plex Sans",Arial,sans-serif}
+.d h2{font:800 clamp(34px,5vw,66px)/1 "Bricolage Grotesque",Arial,sans-serif;letter-spacing:-.02em}
+.crowd{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:62%}
+footer{grid-column:1/-1;padding:14px clamp(24px,5vw,64px);background:#1a110b;color:#c9b594;font:13px/1.5 Barlow,Arial,sans-serif}
+@media(max-width:720px){body{grid-template-columns:1fr;grid-template-rows:auto}a{min-height:46vh}img{height:30vh;top:34%}p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}a:hover img{transform:translate(-50%,-50%)}}
+</style></head><body>
+<a class="r" href="boss-roller/"><img src="dry-streak-tracker/b/cerberus.webp" alt=""><h2>Boss Roller</h2><p>Can't pick what to grind? Roll a boss, open the chest, chase the drop.</p></a>
+<a class="d" href="dry-streak-tracker/"><svg class="crowd" id="c" aria-hidden="true"></svg><h2>Dry Streak tracker</h2><p>See how dry or lucky you are, as one person in a crowd.</p></a>
+<footer>Fan-made. Old School RuneScape and its artwork belong to Jagex. Data and pictures from the OSRS Wiki.</footer>
+<script>
+/* a crowd with one person standing out */
+const c=document.getElementById('c');function draw(){const w=c.clientWidth,h=c.clientHeight,s=Math.max(30,w/16);let o='';const nx=Math.ceil(w/s)+1,ny=Math.floor(h/(s*1.25)),yx=Math.round(nx*.58),yy=Math.round(ny*.5);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const u=x===yx&&y===yy,X=x*s+(y%2?s/2:0),Y=y*s*1.25+s*.7,q=s*.17;o+=`<g fill="${u?'#c13521':'#c6ccc2'}"><circle cx="${X}" cy="${Y}" r="${q}"/><path d="M${X-q*1.5} ${Y+q*4}v-${q*1.2}a${q*1.5} ${q*1.5} 0 0 1 ${q*3} 0v${q*1.2}z"/></g>`}c.innerHTML=o}draw();addEventListener('resize',draw);
+</script></body></html>
