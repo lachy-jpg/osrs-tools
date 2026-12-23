@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dry Streak tracker</title>
+<meta name="description" content="How dry or spooned are you? Old School RuneScape drop luck for every boss, shown as you in a crowd.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div class="tp">
+<nav class="vw" id="views" aria-label="Pages"><button type="button" data-v="one" aria-pressed="true">One boss</button><button type="button" data-v="all" aria-pressed="false">All bosses</button></nav>
+<header class="bar"><div class="in" id="bar"><div class="ctl" id="ctl">
+  <label class="f boss">Boss <select id="boss"><option value="">None, I'll enter the rate</option></select></label>
+  <label class="f" id="verW" hidden><span id="verL">Version</span> <select id="ver"></select></label>
+  <label class="f" id="lvlW" hidden>Raid level <input id="lvl" type="number" inputmode="numeric" min="0" max="600" step="5"></label>
+  <label class="f" id="teamW" hidden>Team size <input id="team" type="number" inputmode="numeric" min="1" max="8"></label>
+  <label class="f"><span id="killsL">Kills</span> <input id="kills" type="number" inputmode="numeric" min="0" max="100000"></label>
+  <span class="st" id="steps"><button type="button" data-k="-1" aria-label="Take off 1">−1</button><button type="button" data-k="1">+1</button><button type="button" data-k="10">+10</button><button type="button" data-k="50">+50</button><button type="button" data-k="100">+100</button></span>
+  <label class="f">Drops <input id="drops" type="number" inputmode="numeric" min="0"></label>
+  <label class="f">Rate 1/<input id="rate" type="number" inputmode="decimal" min="1.01" step="any"></label>
+  <span class="rn" id="rateN"></span>
+ </div></div></header></div>
+<div class="toasts"><p class="warn" id="warn" role="alert"></p><p class="warn" id="err" role="alert" hidden><span id="errT"></span> <button type="button" class="lk" id="retry" hidden>Try again</button></p></div>
+<main id="m">
+ <div class="syn" id="syn">
+  <button type="button" id="open" aria-expanded="false">Sync</button>
+  <button type="button" id="syncH">Sync hiscores</button><button type="button" id="syncR">Sync RuneProfile</button>
+  <span class="wh">for <button type="button" class="lk" id="who" title="Change the name">name</button></span><label class="f" id="rsnW">Name <input id="rsn" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-label="RuneScape name" placeholder="RuneScape name"></label>
+  <button type="button" class="lk" id="undo" hidden>Undo that sync</button>
+  <span class="note" id="stat" role="status"></span>
+  <p class="chg" id="chg" role="status"></p>
+ </div>
+ <section class="hero" aria-label="Your luck"><div class="eye" id="eye"></div><div class="bigr"><div class="big" id="big">&nbsp;</div><span id="xl" class="xl" hidden aria-hidden="true"></span></div><p class="lede" id="lede"></p>
+  <div class="facts"><div><b id="f1"></b><span>Expected drops</span></div><div><b id="f2"></b><span>Times the drop rate</span><em id="f2l"></em></div><div><b id="f3"></b><span id="f3l"></span></div></div></section>
+ <section class="pl" aria-labelledby="plh"><div class="stage" id="stage"><button type="button" id="you" aria-expanded="false"><b id="youA"></b><span id="youB" hidden></span></button><p class="load" id="load">Drawing the crowd</p></div>
+  <div class="plc"><h2 id="plh" class="vh">You in a crowd</h2><select id="place" aria-label="Place"><option value="world">Fantasy world, 2,000</option><option value="bus">Bus, 50</option><option value="theatre">Movie theatre, 200</option><option value="plane">Plane, 300</option><option value="ship">Cruise ship, 5,000</option><option value="footy">Footy stadium, 60,000</option></select>
+   <button type="button" id="see">See you</button><input type="range" id="zoom" min="0" max="1000" value="1000" aria-label="Zoom from you out to the whole crowd"><button type="button" id="out">Zoom out</button><button type="button" id="replay" aria-label="Play the zoom again">Replay</button></div>
+  <p class="cap" id="cap"></p></section>
+ <section class="log" id="log" aria-labelledby="logh" hidden><div class="lh"><img id="bimg" alt=""><div><h2 id="logh"></h2><p class="note" id="logs"></p></div><div class="lx" id="logx"></div></div>
+  <button type="button" class="lk" id="rateR" hidden>Use the wiki rate</button><div id="rows"></div><button type="button" class="lk" id="more" hidden></button><p class="note" id="logn"></p></section>
+ <section class="chart" aria-label="Charts"><div class="tabs" role="tablist" id="tabs"><button type="button" role="tab" data-t="luck" id="t-luck">Your luck</button><button type="button" role="tab" data-t="exp" id="t-exp">Expected</button><button type="button" role="tab" data-t="next" id="t-next">Keep going</button><button type="button" role="tab" data-t="time" id="t-time">Time</button></div>
+  <div role="tabpanel" id="panel" aria-labelledby="t-luck"><p id="say"></p><label class="f secs" id="secW" hidden>Seconds <span id="secU">a kill</span> <input id="secs" type="number" inputmode="numeric" min="1" max="36000"></label><svg id="g" role="img" aria-label="Chart for the sentence above"></svg>
+  <div class="cmp" id="cmp"><p id="cmpT"></p><button type="button" id="cmpB" aria-label="Show another comparison">Another</button></div></div></section>
+ <section class="oth" aria-labelledby="oh"><div class="top"><h2 id="oh"></h2><button type="button" id="roll">Roll again</button></div><div class="haul" id="haul"></div><p class="note" id="on"></p></section>
+</main>
+<section class="all" id="all" aria-label="All bosses" hidden><div id="allTop"></div>
+ <div class="best" id="best"></div>
+ <p class="alls" id="allS"></p>
+ <div class="af"><label class="f fd">Find <input id="find" type="search" placeholder="Boss or drop name" autocomplete="off" spellcheck="false"></label><label class="f">Sort by <select id="sort"><option value="dry">Driest first</option><option value="hot">Luckiest first</option><option value="kills">Most kills</option><option value="az">Name</option></select></label><label class="ck"><input type="checkbox" id="only"> Only dry and lucky drops</label></div>
+ <div id="board"></div>
+ <button type="button" id="noneB" aria-expanded="false" hidden></button><div id="none"></div><p class="note" id="allN"></p></section>
+<footer class="note" id="save"></footer>
+<script src="../osrs-api.js"></script><script src="core.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
